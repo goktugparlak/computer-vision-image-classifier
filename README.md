@@ -1,0 +1,199 @@
+# Computer Vision Image Classifier
+
+An end-to-end image classification project built with PyTorch, torchvision, and Streamlit.
+
+The project trains image classification models on CIFAR-10 and provides both command-line and web-based inference.
+
+## Features
+
+- Multi-class image classification on CIFAR-10
+- Custom convolutional neural network (CNN)
+- Image preprocessing and data augmentation
+- Mini-batch training and validation
+- Model checkpointing based on validation accuracy
+- Transfer learning support with pretrained ResNet18
+- Inference with Top-K confidence scores
+- Command-line prediction interface
+- Streamlit interface for image upload and prediction
+- Training metrics saved as JSON
+
+## Classes
+
+The model predicts one of 10 CIFAR-10 classes:
+
+- airplane
+- automobile
+- bird
+- cat
+- deer
+- dog
+- frog
+- horse
+- ship
+- truck
+
+## Custom CNN Result
+
+A 10-epoch training run produced:
+
+```text
+Best validation accuracy: 75.72%
+```
+
+Training metrics are available in:
+
+```text
+results/custom_metrics.json
+```
+
+## Project Structure
+
+```text
+computer-vision-image-classifier/
+|
+|-- app.py
+|-- train.py
+|-- predict.py
+|-- compare_models.py
+|
+|-- models/
+|   |-- __init__.py
+|   |-- cnn.py
+|   `-- transfer_model.py
+|
+|-- utils/
+|   |-- __init__.py
+|   |-- constants.py
+|   |-- data.py
+|   `-- training.py
+|
+|-- saved_models/
+|-- results/
+|-- data/
+|-- requirements.txt
+|-- .gitignore
+`-- README.md
+```
+
+## Setup
+
+### 1. Create a virtual environment
+
+Windows PowerShell:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+### 2. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Training
+
+### Custom CNN
+
+```bash
+python train.py --model custom --epochs 10
+```
+
+CIFAR-10 is downloaded automatically on the first run.
+
+The best checkpoint is saved to:
+
+```text
+saved_models/custom_best.pth
+```
+
+### ResNet18 Transfer Learning
+
+```bash
+python train.py --model resnet --epochs 5
+```
+
+The first run may download pretrained ResNet18 weights.
+
+The best checkpoint is saved to:
+
+```text
+saved_models/resnet_best.pth
+```
+
+## Prediction
+
+After training a model, classify an image from the command line:
+
+```bash
+python predict.py --image path/to/image.jpg --model custom --top-k 3
+```
+
+Example output:
+
+```text
+Using device: cpu
+
+Predictions:
+1. cat: 64.29%
+2. dog: 35.18%
+3. horse: 0.16%
+```
+
+## Streamlit App
+
+Start the web interface with:
+
+```bash
+python -m streamlit run app.py
+```
+
+Then open the local URL displayed in the terminal.
+
+The app allows you to:
+
+- upload an image
+- select a trained model
+- run inference
+- view Top-K predicted classes and confidence scores
+
+## Model Comparison
+
+After training both models:
+
+```bash
+python compare_models.py
+```
+
+This compares their saved validation metrics.
+
+## How Prediction Works
+
+```text
+Uploaded image
+      |
+      v
+Preprocessing
+      |
+      v
+Trained model
+      |
+      v
+Logits
+      |
+      v
+Softmax
+      |
+      v
+Class probabilities
+      |
+      v
+Top-K predictions
+```
+
+## Notes
+
+CIFAR-10 contains small 32x32 images. The application can accept larger images, but a model trained exclusively on CIFAR-10 may not generalize well to arbitrary real-world photographs.
+
+This project is intended as a portfolio and learning project demonstrating an end-to-end computer vision workflow including data loading, preprocessing, training, validation, checkpointing, inference, and deployment through a simple web interface.
