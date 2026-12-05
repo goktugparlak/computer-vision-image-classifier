@@ -186,7 +186,7 @@ After training both models:
 python compare_models.py
 ```
 
-This compares their saved validation metrics.
+This compares their best validation accuracy and final test accuracy.
 
 ## How Prediction Works
 
