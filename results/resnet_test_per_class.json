@@ -1,0 +1,229 @@
+{
+  "model": "resnet",
+  "split": "test",
+  "overall_accuracy": 0.7973,
+  "macro_precision": 0.8018746152756628,
+  "macro_recall": 0.7973,
+  "macro_f1": 0.7947686292874424,
+  "per_class_metrics": {
+    "airplane": {
+      "accuracy": 0.823,
+      "precision": 0.8132411067193676,
+      "recall": 0.823,
+      "f1_score": 0.8180914512922464,
+      "support": 1000
+    },
+    "automobile": {
+      "accuracy": 0.914,
+      "precision": 0.8010517090271692,
+      "recall": 0.914,
+      "f1_score": 0.8538066324147594,
+      "support": 1000
+    },
+    "bird": {
+      "accuracy": 0.699,
+      "precision": 0.8223529411764706,
+      "recall": 0.699,
+      "f1_score": 0.7556756756756756,
+      "support": 1000
+    },
+    "cat": {
+      "accuracy": 0.57,
+      "precision": 0.8073654390934845,
+      "recall": 0.57,
+      "f1_score": 0.6682297772567409,
+      "support": 1000
+    },
+    "deer": {
+      "accuracy": 0.698,
+      "precision": 0.7958950969213227,
+      "recall": 0.698,
+      "f1_score": 0.7437400106553009,
+      "support": 1000
+    },
+    "dog": {
+      "accuracy": 0.84,
+      "precision": 0.6677265500794912,
+      "recall": 0.84,
+      "f1_score": 0.7440212577502214,
+      "support": 1000
+    },
+    "frog": {
+      "accuracy": 0.854,
+      "precision": 0.8087121212121212,
+      "recall": 0.854,
+      "f1_score": 0.8307392996108949,
+      "support": 1000
+    },
+    "horse": {
+      "accuracy": 0.834,
+      "precision": 0.8042430086788814,
+      "recall": 0.834,
+      "f1_score": 0.8188512518409425,
+      "support": 1000
+    },
+    "ship": {
+      "accuracy": 0.829,
+      "precision": 0.8981581798483207,
+      "recall": 0.829,
+      "f1_score": 0.8621944877795111,
+      "support": 1000
+    },
+    "truck": {
+      "accuracy": 0.912,
+      "precision": 0.8,
+      "recall": 0.912,
+      "f1_score": 0.8523364485981307,
+      "support": 1000
+    }
+  },
+  "most_common_mistakes": [
+    {
+      "actual": "cat",
+      "predicted": "dog",
+      "count": 214
+    },
+    {
+      "actual": "deer",
+      "predicted": "horse",
+      "count": 87
+    },
+    {
+      "actual": "bird",
+      "predicted": "frog",
+      "count": 79
+    },
+    {
+      "actual": "automobile",
+      "predicted": "truck",
+      "count": 70
+    },
+    {
+      "actual": "truck",
+      "predicted": "automobile",
+      "count": 68
+    }
+  ],
+  "confusion_matrix": [
+    [
+      823,
+      38,
+      17,
+      2,
+      5,
+      3,
+      7,
+      7,
+      50,
+      48
+    ],
+    [
+      7,
+      914,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      5,
+      70
+    ],
+    [
+      60,
+      11,
+      699,
+      22,
+      48,
+      47,
+      79,
+      13,
+      8,
+      13
+    ],
+    [
+      15,
+      18,
+      39,
+      570,
+      32,
+      214,
+      43,
+      39,
+      9,
+      21
+    ],
+    [
+      22,
+      5,
+      39,
+      22,
+      698,
+      62,
+      47,
+      87,
+      9,
+      9
+    ],
+    [
+      2,
+      9,
+      13,
+      55,
+      24,
+      840,
+      14,
+      33,
+      1,
+      9
+    ],
+    [
+      2,
+      8,
+      25,
+      18,
+      32,
+      37,
+      854,
+      17,
+      2,
+      5
+    ],
+    [
+      13,
+      6,
+      11,
+      14,
+      34,
+      51,
+      9,
+      834,
+      3,
+      25
+    ],
+    [
+      59,
+      64,
+      6,
+      2,
+      4,
+      3,
+      1,
+      4,
+      829,
+      28
+    ],
+    [
+      9,
+      68,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      7,
+      912
+    ]
+  ]
+}
