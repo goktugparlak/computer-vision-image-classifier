@@ -32,19 +32,39 @@ The model predicts one of 10 CIFAR-10 classes:
 - ship
 - truck
 
-## Custom CNN Result
 
-A 10-epoch training run produced:
+## Results
 
-```text
-Best validation accuracy: 75.72%
-```
+Both models were trained using the CIFAR-10 dataset with the following split:
 
-Training metrics are available in:
+- Training set: 45,000 images
+- Validation set: 5,000 images
+- Test set: 10,000 images
 
-```text
-results/custom_metrics.json
-```
+The dataset was split using a fixed random seed of 42.
+Data augmentation was applied only to the training set.
+
+The best checkpoint was selected based on validation accuracy
+and evaluated on the test set after training.
+
+| Model | Epochs | Best Validation Accuracy | Test Accuracy |
+|---|---:|---:|---:|
+| Custom CNN | 10 | 77.78% | 75.90% |
+| ResNet18 (Frozen Backbone) | 5 | 81.40% | 79.73% |
+
+### Key Findings
+
+- ResNet18 improved test accuracy by 3.83 percentage points.
+- The pretrained ResNet18 achieved higher validation accuracy after
+  one epoch than the Custom CNN achieved after ten epochs.
+- Only the final classification layer of ResNet18 was trained.
+- Both models were trained on an NVIDIA Tesla T4 GPU using Google Colab.
+
+Training metrics for each epoch are available in:
+
+- `results/custom_metrics.json`
+- `results/resnet_metrics.json`
+
 
 ## Project Structure
 
