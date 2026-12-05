@@ -65,6 +65,42 @@ Training metrics for each epoch are available in:
 - `results/custom_metrics.json`
 - `results/resnet_metrics.json`
 
+- 
+### Per-Class Analysis
+
+Per-class precision, recall, F1-scores and confusion matrices
+are available in `results/`, generated with `evaluate_per_class.py`.
+
+| Class | Custom CNN Recall | ResNet18 Recall |
+|---|---:|---:|
+| Truck | 73.4% | 91.2% |
+| Dog | 58.8% | 84.0% |
+| Cat | 66.8% | 57.0% |
+| Deer | 76.5% | 69.8% |
+| Automobile | 93.9% | 91.4% |
+
+#### Key Observations
+
+- ResNet18 achieved higher overall test accuracy, but did not
+  outperform the Custom CNN on every class.
+- The Custom CNN performed better on cats and deer.
+- The Custom CNN misclassified 228 dogs as cats, while ResNet18
+  misclassified 214 cats as dogs.
+- ResNet18 achieved substantial improvements on trucks and dogs.
+- Overall accuracy alone is insufficient to identify class-specific
+  weaknesses and determine the most suitable model for a use case.
+
+#### Confusion Matrices
+
+**Custom CNN**
+
+![Custom CNN Confusion Matrix](results/custom_test_confusion_matrix.png)
+
+**ResNet18**
+
+![ResNet18 Confusion Matrix](results/resnet_test_confusion_matrix.png)
+
+
 
 ## Project Structure
 
@@ -75,6 +111,7 @@ computer-vision-image-classifier/
 |-- train.py
 |-- predict.py
 |-- compare_models.py
+|-- evaluate_per_class.py
 |
 |-- models/
 |   |-- __init__.py
@@ -187,6 +224,34 @@ python compare_models.py
 ```
 
 This compares their best validation accuracy and final test accuracy.
+
+
+## Detailed Model Evaluation
+
+To generate per-class metrics and confusion matrices:
+
+```bash
+python evaluate_per_class.py --model custom --split test
+python evaluate_per_class.py --model resnet --split test
+```
+
+For validation-based error analysis:
+
+```bash
+python evaluate_per_class.py --model custom --split val
+python evaluate_per_class.py --model resnet --split val
+```
+
+The evaluation includes:
+
+- Overall accuracy
+- Per-class precision, recall and F1-score
+- Macro-averaged metrics
+- Most common classification mistakes
+- Confusion matrix visualization
+- JSON export of evaluation results
+```
+
 
 ## How Prediction Works
 
