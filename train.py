@@ -37,12 +37,11 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
 
-    train_loader, test_loader = get_dataloaders(
+    train_loader, val_loader, test_loader = get_dataloaders(
         model_name=args.model,
         batch_size=args.batch_size,
         num_workers=args.num_workers,
     )
-
     model = build_model(args.model).to(device)
     criterion = nn.CrossEntropyLoss()
 
@@ -51,7 +50,7 @@ def main():
     else:
         optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
 
-    best_val_acc = 0.0
+    best_val_acc = -1.0
     history = []
 
     checkpoint_path = Path("saved_models") / f"{args.model}_best.pth"
@@ -63,7 +62,7 @@ def main():
         )
 
         val_loss, val_acc = evaluate(
-            model, test_loader, criterion, device
+            model, val_loader, criterion, device
         )
 
         history.append({
@@ -86,10 +85,21 @@ def main():
             best_val_acc = val_acc
             torch.save(model.state_dict(), checkpoint_path)
             print(f"Saved best model -> {checkpoint_path}")
+    model.load_state_dict(
+        torch.load(checkpoint_path, map_location=device)
+    )
+
+    test_loss, test_acc = evaluate(
+        model, test_loader, criterion, device
+    )
+
+    print(f"Test accuracy of best model: {test_acc:.2%}")    
 
     metrics = {
         "model": args.model,
         "best_val_accuracy": best_val_acc,
+        "test_accuracy": test_acc,
+        "test_loss": test_loss,
         "epochs": args.epochs,
         "history": history,
     }
