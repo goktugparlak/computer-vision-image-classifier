@@ -1,5 +1,8 @@
-from torch.utils.data import DataLoader
-from torchvision import datasets, transforms
+from torchvision import  transforms
+import torch
+from torch.utils.data import DataLoader, Subset
+from torchvision import datasets
+
 
 CIFAR10_MEAN = (0.4914, 0.4822, 0.4465)
 CIFAR10_STD = (0.2470, 0.2435, 0.2616)
@@ -52,37 +55,25 @@ def get_dataloaders(
     batch_size: int = 64,
     num_workers: int = 0,
     data_dir: str = "./data",
+    val_size: int = 5000,
+    seed: int = 42,
 ):
     train_transform, eval_transform = get_transforms(model_name)
 
-    train_dataset = datasets.CIFAR10(
-        root=data_dir,
-        train=True,
-        download=True,
-        transform=train_transform,
-    )
+    full_train_aug = datasets.CIFAR10(root=data_dir, train=True, download=True, transform=train_transform)
+    full_train_eval = datasets.CIFAR10(root=data_dir, train=True, download=True, transform=eval_transform)
+    test_dataset = datasets.CIFAR10(root=data_dir, train=False, download=True, transform=eval_transform)
 
-    test_dataset = datasets.CIFAR10(
-        root=data_dir,
-        train=False,
-        download=True,
-        transform=eval_transform,
-    )
+    generator = torch.Generator().manual_seed(seed)
+    indices = torch.randperm(len(full_train_aug), generator=generator).tolist()
+    val_indices = indices[:val_size]
+    train_indices = indices[val_size:]
 
-    train_loader = DataLoader(
-        train_dataset,
-        batch_size=batch_size,
-        shuffle=True,
-        num_workers=num_workers,
-        pin_memory=True,
-    )
+    train_dataset = Subset(full_train_aug, train_indices)
+    val_dataset = Subset(full_train_eval, val_indices)
 
-    test_loader = DataLoader(
-        test_dataset,
-        batch_size=batch_size,
-        shuffle=False,
-        num_workers=num_workers,
-        pin_memory=True,
-    )
+    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=num_workers, pin_memory=True)
+    val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers, pin_memory=True)
+    test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers, pin_memory=True)
 
-    return train_loader, test_loader
+    return train_loader, val_loader, test_loader
