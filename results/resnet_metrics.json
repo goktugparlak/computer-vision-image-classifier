@@ -1,0 +1,44 @@
+{
+  "model": "resnet",
+  "best_val_accuracy": 0.814,
+  "test_accuracy": 0.7973,
+  "test_loss": 0.5973060570716858,
+  "epochs": 5,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9801987920655144,
+      "train_accuracy": 0.6812444444444444,
+      "val_loss": 0.6609174211502076,
+      "val_accuracy": 0.782
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7371731222364638,
+      "train_accuracy": 0.7484888888888889,
+      "val_loss": 0.6088178812026978,
+      "val_accuracy": 0.7982
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6976099742995369,
+      "train_accuracy": 0.7620222222222223,
+      "val_loss": 0.5793233088493347,
+      "val_accuracy": 0.805
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6857923663245307,
+      "train_accuracy": 0.7619777777777778,
+      "val_loss": 0.5692102991104125,
+      "val_accuracy": 0.807
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6665882997141944,
+      "train_accuracy": 0.7676666666666667,
+      "val_loss": 0.5737363430976867,
+      "val_accuracy": 0.814
+    }
+  ]
+}
